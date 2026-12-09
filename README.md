@@ -42,4 +42,15 @@ A privacy-focused, full-stack web application that connects bystanders and vehic
  4. Start the server
     npm start
 
- 5. Open http://localhost:3000 in your browser.   
+ 5. Open http://localhost:3000 in your browser.
+
+
+ 6. Future Scope (Production Roadmap)
+    
+True Masked Calling: Integrate cloud telephony APIs (Exotel / Twilio) to bridge bystander-to-owner calls through temporary virtual proxy numbers.
+
+Automated Cellular Voice Alerts: Trigger automated outbound voice calls to ring the owner's phone offline when an urgent alert is submitted.
+
+Native Mobile App: Wrap the web frontend using Capacitor with Firebase Cloud Messaging (FCM) fullScreenIntent for loud, persistent lock-screen alarms.
+
+Cloud Deployment: Host with HTTPS on Render/AWS and migrate SQLite to PostgreSQL or Turso for persistent cloud storage.
