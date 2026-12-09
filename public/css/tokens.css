@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Design Tokens — Analog-Tactile Automotive & Emergency Dispatch (v4.0)
+   Strict 8px spatial grid, hard-edge mechanical shadows, zero blur/gradients
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core Palette */
+  --bg-parchment: #F4EFE6;
+  --bg-putty: #EAE2D3;
+  --bg-putty-deep: #DFD5C2;
+  --bg-paper: #FAF7F0;
+  --ink-charcoal: #1E1E1C;
+  --ink-muted: #56534C;
+  --ink-faint: #7E796F;
+
+  /* Dispatch & Instrument Accents */
+  --accent-amber: #E88D2A;
+  --accent-amber-soft: #F7DFC2;
+  --accent-red: #D93829;
+  --accent-red-soft: #F7D4D0;
+  --accent-teal: #2A7B76;
+  --accent-teal-soft: #D1E7E5;
+
+  /* Borders & Mechanical Shadows */
+  --border-width: 2px;
+  --border-solid: 2px solid var(--ink-charcoal);
+  --border-dashed: 2px dashed var(--ink-charcoal);
+  --shadow-offset: 4px 4px 0px var(--ink-charcoal);
+  --shadow-offset-sm: 2px 2px 0px var(--ink-charcoal);
+  --shadow-offset-lg: 6px 6px 0px var(--ink-charcoal);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-stencil: 'Archivo Black', 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* 8px Spacing Grid */
+  --s-05: 4px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+  --s-8: 64px;
+
+  /* Radii (restrained, mechanical hardware corners) */
+  --radius-sharp: 2px;
+  --radius-card: 4px;
+  --radius-pill: 3px;
+
+  /* Motion */
+  --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 280ms;
+  --dur-slow: 460ms;
+}

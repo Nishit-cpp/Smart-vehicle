@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Vehicle QR Decal — SVQR v4.0</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <main class="print-workspace page-enter">
+    <div class="print-toolbar no-print">
+      <a href="/dashboard" class="btn btn-sm">Back To Dashboard</a>
+      <div style="display:flex; gap:var(--s-1);">
+        <button type="button" class="btn btn-sm btn-primary" id="printStickerBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / Save As PDF
+        </button>
+      </div>
+    </div>
+
+    <div id="printErrorBox" class="form-alert is-error" style="max-width:440px; width:100%;"></div>
+
+    <article class="decal-sheet" id="decalCard" aria-label="Printable Vehicle QR Decal">
+      <div class="hazard-strip"></div>
+      <div class="decal-body">
+        <div style="width:100%; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #1E1E1C; padding-bottom:8px;">
+          <span class="label-caps" style="color:#1E1E1C;">SVQR DISPATCH TAG</span>
+          <span class="status-badge" id="decalTypeBadge">VEHICLE</span>
+        </div>
+
+        <h1 class="stencil" style="margin:4px 0 0; font-size:1.18rem; letter-spacing:0.02em; line-height:1.2;">
+          SCAN TO CONTACT OWNER / EMERGENCY
+        </h1>
+        <p style="margin:0; font-size:0.82rem; color:#45423B;">
+          Point any smartphone camera or Google Lens at this code. No app required. Zero phone number exposed.
+        </p>
+
+        <div class="decal-qr-box" id="decalQrContainer" aria-label="Vehicle QR Code"></div>
+
+        <div class="decal-plate" id="decalPlateNumber">--------</div>
+
+        <div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.74rem; border-top:2px dashed #1E1E1C; padding-top:8px;">
+          <span id="decalModelName">MODEL</span>
+          <span id="decalSlugLabel">ID: ---</span>
+        </div>
+
+        <div style="width:100%; font-family:var(--font-mono); font-size:0.68rem; color:#56534C; word-break:break-all;" id="decalScanUrl"></div>
+      </div>
+      <div class="hazard-strip hazard-strip-bottom"></div>
+    </article>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/print.js"></script>
+</body>
+</html>

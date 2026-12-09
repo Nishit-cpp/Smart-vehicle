@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dispatch Console — SVQR v4.0</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/dashboard" class="brand-mark">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"></path>
+          </svg>
+        </span>
+        <span class="brand-title">
+          <strong>SVQR Dispatch</strong>
+          <span>OWNER CONSOLE // LIVE TELEMETRY</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="status-badge" id="ownerIdentityBadge" style="color: var(--ink-charcoal);">
+          <span class="led led-teal"></span>
+          <span id="ownerNameText">Loading...</span>
+        </span>
+        <button type="button" class="btn btn-sm" id="audioAlarmToggleBtn" aria-pressed="false">Arm Audio Alarm</button>
+        <button type="button" class="btn btn-sm btn-danger" id="silenceAlarmBtn" hidden>SILENCE ALARM</button>
+        <button type="button" class="btn btn-sm btn-teal" id="enablePushBtn">Enable Phone/Browser Push Alerts</button>
+        <button type="button" class="btn btn-sm btn-primary" id="openAddVehicleBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          Register Vehicle
+        </button>
+        <button type="button" class="btn btn-sm" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dash-main page-enter">
+    <!-- Telemetry Meters -->
+    <section class="dash-summary" aria-label="Fleet telemetry summary">
+      <div class="stat-meter">
+        <span class="label-caps">Registered Fleet</span>
+        <span class="stat-value" id="statFleet">0</span>
+      </div>
+      <div class="stat-meter">
+        <span class="label-caps">Active QR Tags</span>
+        <span class="stat-value" id="statActive">0</span>
+      </div>
+      <div class="stat-meter">
+        <span class="label-caps">24h Alert Inbox</span>
+        <span class="stat-value" id="statAlerts">0</span>
+      </div>
+      <div class="stat-meter">
+        <span class="label-caps">Stolen Mode Flags</span>
+        <span class="stat-value" id="statStolen">0</span>
+      </div>
+    </section>
+
+    <div class="dash-columns">
+      <!-- Left: Multi-Vehicle Fleet & QR Engine -->
+      <section aria-labelledby="fleetHeading">
+        <div class="section-header">
+          <h2 id="fleetHeading">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path>
+              <circle cx="7.5" cy="17.5" r="1.5"></circle>
+              <circle cx="16.5" cy="17.5" r="1.5"></circle>
+            </svg>
+            Vehicle QR Registry
+          </h2>
+          <button type="button" class="btn btn-sm" id="refreshAllBtn">Sync Console</button>
+        </div>
+        <div id="vehicleListContainer"></div>
+      </section>
+
+      <!-- Right: Live Alert Inbox + Scan Activity Ticker -->
+      <aside style="display:flex; flex-direction:column; gap:var(--s-3);">
+        <section aria-labelledby="inboxHeading" class="panel panel-riveted">
+          <span class="rivet-tl"></span><span class="rivet-tr"></span>
+          <span class="rivet-bl"></span><span class="rivet-br"></span>
+          <div class="section-header">
+            <h2 id="inboxHeading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              Live Alert Inbox
+            </h2>
+            <span class="status-badge is-amber">AUTO-PURGE 24H</span>
+          </div>
+          <div id="alertInboxContainer" class="inbox-stack"></div>
+        </section>
+
+        <section aria-labelledby="tickerHeading" class="panel">
+          <div class="section-header">
+            <h2 id="tickerHeading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              Scan Activity Dispatch Ticker
+            </h2>
+          </div>
+          <div id="scanTickerContainer" class="ticker-stack"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Register New Vehicle Modal -->
+  <div class="modal-backdrop" id="addVehicleModal" role="dialog" aria-modal="true" aria-labelledby="addVehicleTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="addVehicleTitle">Register New Vehicle</h2>
+        <button type="button" class="btn btn-sm" id="closeAddModalBtn">Close</button>
+      </div>
+      <div class="form-alert is-error" id="addVehicleAlert" role="alert"></div>
+      <form id="addVehicleForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="vPlate">Registration Plate *</label>
+            <input class="input mono-input" id="vPlate" name="plate_number" placeholder="MH12AB4821" required>
+            <span class="field-error" data-err="plate_number"></span>
+          </div>
+          <div class="field">
+            <label for="vType">Vehicle Type *</label>
+            <select class="select" id="vType" name="vehicle_type" required>
+              <option value="Car">Car</option>
+              <option value="Bike">Bike</option>
+              <option value="Scooter">Scooter</option>
+            </select>
+            <span class="field-error" data-err="vehicle_type"></span>
+          </div>
+          <div class="field field-full">
+            <label for="vModel">Vehicle Make &amp; Model *</label>
+            <input class="input" id="vModel" name="vehicle_model" placeholder="Honda City ZX / Royal Enfield Classic 350" required>
+            <span class="field-error" data-err="vehicle_model"></span>
+          </div>
+          <div class="field">
+            <label for="vDriverPhone">Driver Phone *</label>
+            <input class="input mono-input" id="vDriverPhone" name="driver_phone" type="tel" placeholder="+919876543210" required>
+            <span class="field-error" data-err="driver_phone"></span>
+          </div>
+          <div class="field">
+            <label for="vFamilyPhone">Family ICE Phone *</label>
+            <input class="input mono-input" id="vFamilyPhone" name="family_phone" type="tel" placeholder="+919811122233" required>
+            <span class="field-error" data-err="family_phone"></span>
+          </div>
+          <div class="field">
+            <label for="vBlood">Blood Group</label>
+            <select class="select" id="vBlood" name="blood_group">
+              <option value="">Not Specified</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+            <span class="field-error" data-err="blood_group"></span>
+          </div>
+          <div class="field">
+            <label for="vPin">4-Digit Vault PIN (Optional)</label>
+            <input class="input mono-input" id="vPin" name="vault_pin" maxlength="4" inputmode="numeric" pattern="\d{4}" placeholder="1234">
+            <span class="field-error" data-err="vault_pin"></span>
+          </div>
+          <div class="field field-full">
+            <label for="vAllergies">Critical Drug Allergies</label>
+            <input class="input" id="vAllergies" name="allergies" placeholder="e.g., Penicillin, Sulfa drugs (or None)">
+          </div>
+          <div class="field field-full">
+            <label for="vMedical">Emergency Medical Notes</label>
+            <textarea class="textarea" id="vMedical" name="medical_notes" rows="2" placeholder="Conditions paramedics must know immediately"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:var(--s-2); display:flex; gap:var(--s-1); justify-content:flex-end;">
+          <button type="button" class="btn" id="cancelAddModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveVehicleBtn">Issue Vehicle QR Slug</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Digital Glovebox & PIN Manager Modal -->
+  <div class="modal-backdrop" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="vaultModalTitle">Digital Glovebox Manager</h2>
+        <button type="button" class="btn btn-sm" id="closeVaultModalBtn">Close</button>
+      </div>
+      <div id="vaultVehicleLabel" class="plate-stamp" style="margin-bottom:var(--s-2);"></div>
+
+      <form id="pinUpdateForm" class="panel panel-paper" style="margin-bottom:var(--s-2); padding:var(--s-2);">
+        <div class="field">
+          <label for="newVaultPin">Set / Update 4-Digit Vault PIN</label>
+          <div style="display:flex; gap:var(--s-1);">
+            <input class="input mono-input" id="newVaultPin" maxlength="4" inputmode="numeric" placeholder="4 digits (e.g. 1234)" required>
+            <button type="submit" class="btn btn-dark" id="savePinBtn">Update PIN</button>
+          </div>
+          <span class="field-error" id="pinUpdateErr"></span>
+        </div>
+      </form>
+
+      <form id="vaultUploadForm" class="panel panel-paper" style="margin-bottom:var(--s-2); padding:var(--s-2);">
+        <div class="form-grid">
+          <div class="field">
+            <label for="vaultDocType">Document Type</label>
+            <select class="select" id="vaultDocType" name="doc_type">
+              <option value="RC">RC (Registration Certificate)</option>
+              <option value="Insurance">Insurance Policy</option>
+              <option value="PUC">PUC Certificate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vaultDocFile">File (JPG, PNG, PDF)</label>
+            <input class="input" id="vaultDocFile" name="document" type="file" accept="image/*,application/pdf" required>
+          </div>
+        </div>
+        <div style="margin-top:var(--s-2); display:flex; justify-content:flex-end;">
+          <button type="submit" class="btn btn-teal" id="uploadDocBtn">Upload To Glovebox</button>
+        </div>
+      </form>
+
+      <div class="label-caps" style="margin-bottom:var(--s-1);">Stored Documents</div>
+      <div id="vaultDocsList" class="inbox-stack"></div>
+    </div>
+  </div>
+
+  <!-- Photo Proof Lightbox Modal -->
+  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-label="Live Photo Proof Preview">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="modal-header">
+        <h2>Live Photo Proof</h2>
+        <button type="button" class="btn btn-sm" id="closePhotoModalBtn">Close</button>
+      </div>
+      <img id="photoModalImg" src="" alt="Submitted bystander photo proof" style="width:100%; max-height:70vh; object-fit:contain; border:var(--border-solid);">
+    </div>
+  </div>
+
+  <script src="/vendor/gsap.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

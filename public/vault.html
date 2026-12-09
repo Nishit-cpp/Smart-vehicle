@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Glovebox Vault — SVQR v4.0</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container-narrow topbar-inner">
+      <a href="#" id="backToScanLink" class="brand-mark">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="11" width="18" height="11" rx="1"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <span class="brand-title">
+          <strong>Digital Glovebox</strong>
+          <span id="vaultHeaderSlug">PIN-LOCKED VAULT</span>
+        </span>
+      </a>
+      <a href="#" id="backBtn" class="btn btn-sm">Scan Page</a>
+    </div>
+  </header>
+
+  <main class="container-narrow scan-shell page-enter">
+    <section class="panel panel-riveted" id="vaultMetaCard">
+      <span class="rivet-tl"></span><span class="rivet-tr"></span>
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--s-2); flex-wrap:wrap;">
+        <div>
+          <div class="label-caps">Vehicle Document Vault</div>
+          <div class="plate-stamp" id="vaultPlate" style="margin-top:4px;">--------</div>
+        </div>
+        <span class="status-badge is-amber" id="vaultLockBadge">
+          <span class="led led-amber"></span> LOCKED
+        </span>
+      </div>
+      <div class="mono" style="margin-top:8px; font-size:0.8rem; color:var(--ink-muted);" id="vaultModelText"></div>
+    </section>
+
+    <div class="form-alert is-error" id="vaultAlertBox" role="alert"></div>
+
+    <!-- PIN Keypad Panel -->
+    <section class="panel panel-paper" id="pinPadPanel">
+      <div style="text-align:center;">
+        <div class="label-caps">Enter Owner 4-Digit Security PIN</div>
+        <div class="pin-dots" id="pinDots" aria-label="PIN entry progress">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+      </div>
+
+      <div class="keypad-grid" id="keypadGrid">
+        <button type="button" class="btn keypad-btn" data-key="1">1</button>
+        <button type="button" class="btn keypad-btn" data-key="2">2</button>
+        <button type="button" class="btn keypad-btn" data-key="3">3</button>
+        <button type="button" class="btn keypad-btn" data-key="4">4</button>
+        <button type="button" class="btn keypad-btn" data-key="5">5</button>
+        <button type="button" class="btn keypad-btn" data-key="6">6</button>
+        <button type="button" class="btn keypad-btn" data-key="7">7</button>
+        <button type="button" class="btn keypad-btn" data-key="8">8</button>
+        <button type="button" class="btn keypad-btn" data-key="9">9</button>
+        <button type="button" class="btn keypad-btn" data-action="clear" style="font-size:0.9rem;">CLR</button>
+        <button type="button" class="btn keypad-btn" data-key="0">0</button>
+        <button type="button" class="btn keypad-btn" data-action="backspace" style="font-size:0.9rem;">DEL</button>
+      </div>
+
+      <div style="margin-top:var(--s-2);">
+        <button type="button" class="btn btn-primary btn-block" id="unlockVaultBtn" disabled>
+          Unlock Glovebox Documents
+        </button>
+      </div>
+    </section>
+
+    <!-- Unlocked Documents Panel -->
+    <section id="vaultDocsPanel" style="display:none; flex-direction:column; gap:var(--s-2);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--s-1);">
+        <h2 style="margin:0; font-size:1.05rem; text-transform:uppercase;">Roadside Inspection Documents</h2>
+        <button type="button" class="btn btn-sm btn-dark" id="lockVaultBtn">Lock Vault</button>
+      </div>
+      <div id="vaultDocsContainer" class="inbox-stack"></div>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/vault.js"></script>
+</body>
+</html>
